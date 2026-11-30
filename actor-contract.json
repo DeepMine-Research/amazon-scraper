@@ -1,0 +1,78 @@
+{
+  "actor": "deepmine/amazon-search-scraper",
+  "verifiedOnUtc": "2026-11-30",
+  "defaultBuild": "0.4.4",
+  "inputFields": [
+    "keywords",
+    "maxItemsPerQuery",
+    "includeSponsored"
+  ],
+  "outputFields": {
+    "asin": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "priceValue": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stars": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "position": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "pricingEffectiveSince": "2026-11-29T03:14:16.000Z",
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Search result",
+      "description": "Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free.",
+      "usdPerEvent": {
+        "FREE": "0.00058",
+        "BRONZE": "0.00049",
+        "SILVER": "0.00049",
+        "GOLD": "0.00032",
+        "PLATINUM": "0.00032",
+        "DIAMOND": "0.00032"
+      }
+    },
+    {
+      "key": "sponsored-serp",
+      "name": "Sponsored results add-on",
+      "description": "Only with Include sponsored results on: one per product in your dataset, on top of its search result price (results pages are read over residential IPs, where Amazon shows its ads). Never charged when the option is off.",
+      "usdPerEvent": {
+        "flat": "0.00079"
+      }
+    }
+  ]
+}

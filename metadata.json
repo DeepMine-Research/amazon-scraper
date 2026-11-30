@@ -1,0 +1,16 @@
+{
+  "repo": "amazon-scraper",
+  "actor": "deepmine/amazon-search-scraper",
+  "homepage": "https://apify.com/deepmine/amazon-search-scraper",
+  "description": "Amazon Search Scraper via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "topics": [
+    "amazon-scraper",
+    "amazon-price-tracker",
+    "amazon-product-scraper",
+    "ecommerce-data",
+    "mcp-server",
+    "n8n-workflow",
+    "apify-actor",
+    "web-scraping"
+  ]
+}
