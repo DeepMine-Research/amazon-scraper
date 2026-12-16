@@ -97,7 +97,7 @@ USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines th
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Search result | $0.58 | $0.49 | $0.49 | $0.32 | $0.32 | $0.32 | Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free. |
+| Search result | $0.26 | $0.24 | $0.22 | $0.18 | $0.18 | $0.18 | Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free. |
 | Sponsored results add-on | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | Only with Include sponsored results on: one per product in your dataset, on top of its search result price (results pages are read over residential IPs, where Amazon shows its ads). Never charged when the option is off. |
 
 ## MCP
