@@ -11,13 +11,65 @@ Collect product listings and prices from Amazon search results. These examples c
 >
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
-Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+## Copy-paste quickstart
+
+Each snippet runs [Amazon Scraper](https://apify.com/deepmine/amazon-scraper) by its permanent Actor ID, `GsN8igy4o34xIpKM8`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above. The scripts under [Quick start](#quick-start) call Amazon Search Scraper for keyword rank tracking.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("GsN8igy4o34xIpKM8").call(  # Amazon Scraper
+    run_input={
+        "keywords": ["insulated water bottle"],
+        "maxItemsPerStartUrl": 10,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('GsN8igy4o34xIpKM8').call( // Amazon Scraper
+  {
+    keywords: ['insulated water bottle'],
+    maxItemsPerStartUrl: 10,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/deepmine~amazon-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+curl -sS -X POST "https://api.apify.com/v2/acts/GsN8igy4o34xIpKM8/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
   -d '{"keywords":["insulated water bottle"],"maxItemsPerStartUrl":10}'
 ```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 products for one keyword.
+- [`best-sellers-electronics.json`](examples/presets/best-sellers-electronics.json): the top 20 of the Electronics Best Sellers list with prices and rank.
+- [`uk-price-watch.json`](examples/presets/uk-price-watch.json): 20 standing desks on amazon.co.uk with up to 3 seller offers each.
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/amazon-scraper` works too (`deepmine~amazon-scraper` in REST URLs).
 
 ## Quick start
 
