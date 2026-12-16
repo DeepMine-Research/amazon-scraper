@@ -2,6 +2,23 @@
 
 Collect product listings and prices from Amazon search results. These examples call the hosted [Apify Actor](https://apify.com/deepmine/amazon-search-scraper) and return its default dataset as JSON.
 
+<!-- price-sync: actor=deepmine/amazon-scraper -->
+> **All-in price, checked December 15, 2026:** [Amazon Scraper](https://apify.com/deepmine/amazon-scraper) costs $0.29 on Free and $0.19 on Business per 1,000 products, offers, seller details and review previews included, with no start fee.
+>
+> For comparison, `junglee/Amazon-crawler` lists $5.00 on Free and $3.00 on Business per 1,000 results.
+>
+> The examples below use Amazon Search Scraper for keyword rank tracking. Use Amazon Scraper for product URLs, ASINs, Best Sellers lists and full product rows.
+>
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~amazon-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"keywords":["insulated water bottle"],"maxItemsPerStartUrl":10}'
+```
+
 ## Quick start
 
 Set `APIFY_TOKEN` in your shell from your [Apify integrations settings](https://console.apify.com/settings/integrations). Run one command from the repository root. Each starts a separate, billable run.
