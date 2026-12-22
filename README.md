@@ -3,7 +3,7 @@
 Collect product listings and prices from Amazon search results. These examples call the hosted [Apify Actor](https://apify.com/deepmine/amazon-search-scraper) and return its default dataset as JSON.
 
 <!-- price-sync: actor=deepmine/amazon-scraper -->
-> **All-in price, checked December 15, 2026:** [Amazon Scraper](https://apify.com/deepmine/amazon-scraper) costs $0.29 on Free and $0.19 on Business per 1,000 products, offers, seller details and review previews included, with no start fee.
+> **All-in price, checked December 21, 2026:** [Amazon Scraper](https://apify.com/deepmine/amazon-scraper) costs $0.25 on Free and $0.19 on Business per 1,000 products, offers, seller details and review previews included, with no start fee.
 >
 > For comparison, `junglee/Amazon-crawler` lists $5.00 on Free and $3.00 on Business per 1,000 results.
 >
@@ -166,7 +166,7 @@ USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines th
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Search result | $0.26 | $0.24 | $0.22 | $0.18 | $0.18 | $0.18 | Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free. |
+| Search result | $0.24 | $0.24 | $0.22 | $0.18 | $0.18 | $0.18 | Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free. |
 | Sponsored results add-on | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | Only with Include sponsored results on: one per product in your dataset, on top of its search result price (results pages are read over residential IPs, where Amazon shows its ads). Never charged when the option is off. |
 
 ## MCP
