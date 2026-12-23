@@ -1,14 +1,31 @@
-# Amazon Search Scraper
+# Amazon Scraper
 
-Collect product listings and prices from Amazon search results. These examples call the hosted [Apify Actor](https://apify.com/deepmine/amazon-search-scraper) and return its default dataset as JSON.
+## Switch from Junglee in 10 seconds
+
+**From $0.19/1K Amazon products, all-in, $0 start, no login. 15x cheaper than the most used Amazon product scraper on Apify.** Change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("junglee/Amazon-crawler").call(run_input=run_input)
++ run = client.actor("deepmine/amazon-scraper").call(run_input=run_input)
+```
 
 <!-- price-sync: actor=deepmine/amazon-scraper -->
-> **All-in price, checked December 21, 2026:** [Amazon Scraper](https://apify.com/deepmine/amazon-scraper) costs $0.25 on Free and $0.19 on Business per 1,000 products, offers, seller details and review previews included, with no start fee.
->
-> For comparison, `junglee/Amazon-crawler` lists $5.00 on Free and $3.00 on Business per 1,000 results.
->
-> The examples below use Amazon Search Scraper for keyword rank tracking. Use Amazon Scraper for product URLs, ASINs, Best Sellers lists and full product rows.
->
+| Price per 1,000 products | This Actor | `junglee/Amazon-crawler` | Cheaper |
+| --- | ---: | ---: | ---: |
+| Free | **$0.25** | $5.00 | 20x |
+| Starter | **$0.25** | $4.00 | 16x |
+| Scale | **$0.22** | $3.50 | 15x |
+| Business | **$0.19** | $3.00 | 15x |
+| Start fee | **$0** | None listed | |
+
+USD per 1,000 products, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+
+**Input mapping:** `categoryOrProductUrls`, `maxItemsPerStartUrl`, `scrapeProductDetails`, `maxOffers` and `scrapeSellers` keep their names. Seller offers, seller details and a delivery ZIP are in the price. Not offered: full review lists.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/amazon.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/amazon.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/amazon.json) files for this job, the [switch guide](https://preternix.com/switch/amazon/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
+Collect products, prices and rankings from Amazon. The quickstart below runs Amazon Scraper, which reads product URLs, ASINs, keywords and Best Sellers lists. The scripts in [examples](examples) run [Amazon Search Scraper](https://apify.com/deepmine/amazon-search-scraper) for keyword rank tracking and return its default dataset as JSON.
+
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -164,14 +181,17 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/amazon-search-scraper/pricing) before running at scale.
+USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check current pricing of [Amazon Scraper](https://apify.com/deepmine/amazon-scraper/pricing) and [Amazon Search Scraper](https://apify.com/deepmine/amazon-search-scraper/pricing) before running at scale.
 
-| Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
+| Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Search result | $0.24 | $0.24 | $0.22 | $0.18 | $0.18 | $0.18 | Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free. |
-| Sponsored results add-on | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | Only with Include sponsored results on: one per product in your dataset, on top of its search result price (results pages are read over residential IPs, where Amazon shows its ads). Never charged when the option is off. |
+| This Actor: product | $0.25 | $0.25 | $0.22 | $0.19 | $0.19 | $0.19 | Each product, with its offers, seller details and review previews. |
+| Amazon Search Scraper: search result | $0.24 | $0.24 | $0.22 | $0.18 | $0.18 | $0.18 | Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free. |
+| Amazon Search Scraper: sponsored results add-on | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | $0.79 | Only with Include sponsored results on: one per product in your dataset, on top of its search result price (results pages are read over residential IPs, where Amazon shows its ads). Never charged when the option is off. |
 
 ## MCP
+
+This file calls Amazon Search Scraper. For Amazon Scraper, use the ready files at the top.
 
 Merge the `mcpServers` entry from [this config](mcp/config.json) into your Claude Desktop or Cursor configuration. Replace `YOUR_APIFY_TOKEN` in your local copy. The [Apify MCP server](https://docs.apify.com/mcp) runs via `npx` and requires Node.js 22 or later.
 
@@ -198,6 +218,8 @@ Merge the `mcpServers` entry from [this config](mcp/config.json) into your Claud
 Example prompt: Find five insulated water bottles on Amazon without sponsored results. Return titles, ASINs, and prices.
 
 ## n8n
+
+This file calls Amazon Search Scraper. For Amazon Scraper, use the ready files at the top.
 
 Import [workflow.json](n8n/workflow.json). In **Run Actor**, select a Header Auth credential with header name `Authorization` and value `Bearer YOUR_APIFY_TOKEN`, using your own token. Start the manual trigger to fetch the example dataset.
 
