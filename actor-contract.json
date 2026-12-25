@@ -51,19 +51,19 @@
       ]
     }
   },
-  "pricingEffectiveSince": "2026-11-29T03:14:16.000Z",
+  "pricingEffectiveSince": "2026-12-17T01:11:56.000Z",
   "events": [
     {
       "key": "apify-default-dataset-item",
       "name": "Search result",
       "description": "Each product is charged once per run. A completed search run with no matching products delivers one no-results row at the standard result price. Ranking rows are free.",
       "usdPerEvent": {
-        "FREE": "0.00058",
-        "BRONZE": "0.00049",
-        "SILVER": "0.00049",
-        "GOLD": "0.00032",
-        "PLATINUM": "0.00032",
-        "DIAMOND": "0.00032"
+        "FREE": "0.00024",
+        "BRONZE": "0.00024",
+        "SILVER": "0.00022",
+        "GOLD": "0.00018",
+        "PLATINUM": "0.00018",
+        "DIAMOND": "0.00018"
       }
     },
     {
@@ -74,5 +74,6 @@
         "flat": "0.00079"
       }
     }
-  ]
+  ],
+  "pricesCheckedOnUtc": "2026-12-25"
 }

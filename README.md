@@ -18,7 +18,7 @@
 | Business | **$0.19** | $3.00 | 15x |
 | Start fee | **$0** | None listed | |
 
-USD per 1,000 products, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+USD per 1,000 products, Apify Store list prices checked December 24, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
 
 **Input mapping:** `categoryOrProductUrls`, `maxItemsPerStartUrl`, `scrapeProductDetails`, `maxOffers` and `scrapeSellers` keep their names. Seller offers, seller details and a delivery ZIP are in the price. Not offered: full review lists.
 
@@ -27,6 +27,17 @@ USD per 1,000 products, Apify Store list prices checked December 22, 2026. The h
 Collect products, prices and rankings from Amazon. The quickstart below runs Amazon Scraper, which reads product URLs, ASINs, keywords and Best Sellers lists. The scripts in [examples](examples) run [Amazon Search Scraper](https://apify.com/deepmine/amazon-search-scraper) for keyword rank tracking and return its default dataset as JSON.
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+### Switch from Curious Coder in 10 seconds
+
+Change the Actor ID to `deepmine/amazon-scraper`. The last column says what happens to a saved input.
+
+<!-- price-sync: ignore -->
+| You use today | Starter | Business | Cheaper | Your input |
+| --- | ---: | ---: | ---: | --- |
+| `curious_coder/amazon-scraper` | $0.75 to **$0.25** | $0.75 to **$0.19** | **3x** | Paste links into `categoryOrProductUrls` |
+
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and add-ons of the other Actors are left out. Compare a small run with the columns your code reads before you move a schedule.
 
 ## Copy-paste quickstart
 
@@ -56,7 +67,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -82,7 +93,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/GsN8igy4o34xIpKM8/run-sync-get-d
   -d '{"keywords":["insulated water bottle"],"maxItemsPerStartUrl":10}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/GsN8igy4o34xIpKM8/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"keywords\":[\"insulated water bottle\"],\"maxItemsPerStartUrl\":10}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "5406bd3f-8637-5a7d-95cd-51c699a587df",
+      "name": "Amazon Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/GsN8igy4o34xIpKM8/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"keywords":["insulated water bottle"],"maxItemsPerStartUrl":10}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-amazon-scraper": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/amazon-scraper"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 products for one keyword.
 - [`best-sellers-electronics.json`](examples/presets/best-sellers-electronics.json): the top 20 of the Electronics Best Sellers list with prices and rank.
@@ -181,7 +255,7 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check current pricing of [Amazon Scraper](https://apify.com/deepmine/amazon-scraper/pricing) and [Amazon Search Scraper](https://apify.com/deepmine/amazon-search-scraper/pricing) before running at scale.
+USD per 1,000 events, checked December 24, 2026. Your Apify plan sets the price. Check current pricing of [Amazon Scraper](https://apify.com/deepmine/amazon-scraper/pricing) and [Amazon Search Scraper](https://apify.com/deepmine/amazon-search-scraper/pricing) before running at scale.
 
 | Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
